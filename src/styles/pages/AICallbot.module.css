@@ -1,0 +1,517 @@
+.title{
+    margin-top: 150px;
+    color: rgb(87, 3, 165);
+}
+.title h1{
+    font-size: 36px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.omibotContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+
+.omibotContainer .omibotImage {
+  width: 60%;
+  max-width: 1200px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.omibotContainer .omibotImage:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+.title p{
+    font-size: 18px;
+    text-align: center;
+    margin-top: 10px;
+    color: rgb(120, 120, 120);
+}
+.title2 {
+  margin-top: 80px;
+  text-align: center;
+  font-weight: 600;
+  color: #222;
+}
+
+.issuesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr)); /* 2 cột linh hoạt */
+  justify-content: center;               /* Canh giữa grid */
+  align-items: start;
+  gap: 30px 40px;                        /* Khoảng cách giữa hàng và cột */
+  max-width: 1100px;
+  margin: 0 auto;            /* căn giữa grid trong container */
+}
+
+.issueCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #f9fbff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  justify-self: center; /* Giúp mỗi card nằm giữa trong ô của grid */
+  width: 100%;
+  max-width: 520px;          /* Giới hạn để không quá rộng */
+}
+
+.issueCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+.iconWrapper {
+  background: #eaf1ff;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  color: #e33b3b;
+  width: 28px;
+  height: 28px;
+}
+
+.textContent h3 {
+  margin: 0;
+  color: #111;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.textContent p {
+  margin-top: 6px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+/* --- Phần OMIBOT --- */
+.omibotSection {
+  margin: 80px auto;
+  max-width: 1100px;
+  padding: 0 20px;
+}
+
+/* Header của phần OMIBOT */
+.omibotHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 50px;
+}
+
+.omibotHeader h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0a1442;
+}
+
+.omibotHeader p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1f1f1f;
+  text-align: right;
+}
+
+/* Grid chia 2x2 */
+.omibotGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px 40px;
+}
+
+/* Card */
+.omibotCard {
+  background: #f5f8ff;
+  border-radius: 20px;
+  padding: 35px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.omibotCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.omibotImage {
+  width: 90px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.omibotText h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0a1442;
+  margin-bottom: 8px;
+}
+
+.omibotText p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+}
+
+
+/* Session4 */
+/* Nền tổng thể */
+/* --- Tổng thể Section --- */
+.wrapper {
+  background: linear-gradient(180deg, #002b80 0%, #0134a0 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 80px 10%;
+  font-family: "Inter", sans-serif;
+}
+
+/* --- Header --- */
+.header {
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.header h3 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #a7f3ff;
+  margin-bottom: 22px;
+}
+
+.header h3 span {
+  color: #6ef1b0;
+}
+
+.header p {
+  font-size: 17px;
+  color: #dbeafe;
+  line-height: 1.7;
+}
+
+/* --- GRID tổng: 5 card chia 2 hàng --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* Cấu trúc chia đều 6 phần để dễ căn */
+  grid-template-rows: auto auto;
+  gap: 28px;
+  justify-content: center;
+}
+
+/* Hàng 1 có 2 card to (mỗi card chiếm 3 phần) */
+.grid .card1:nth-child(1) {
+  grid-column: span 3;
+}
+.grid .card1:nth-child(2) {
+  grid-column: span 3;
+}
+
+/* Hàng 2 có 3 card nhỏ hơn (mỗi card chiếm 2 phần) */
+.grid .card1:nth-child(3) {
+  grid-column: span 2;
+}
+.grid .card1:nth-child(4) {
+  grid-column: span 2;
+}
+.grid .card1:nth-child(5) {
+  grid-column: span 2;
+}
+
+/* --- Card --- */
+.card1 {
+  background-color: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.card1:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Icon --- */
+.iconBox {
+  background-color: #eef4ff;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #2e63ff;
+  margin: 10px 0 0 10px;
+  box-shadow: 0 6px 16px rgba(46, 99, 255, 0.25);
+}
+
+/* --- Text trong card --- */
+.cardtext {
+  padding: 22px 25px 10px 25px;
+}
+
+.cardtext h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e1e1e;
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+.cardtext p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.7;
+  margin-top: 5px;
+  margin-bottom: -20px;
+   text-align: justify; /* Căn đều 2 bên */
+  text-justify: inter-word; /* Phân bổ khoảng cách giữa các từ hợp lý */
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .title { margin-top: 130px; }
+  .title h1 { font-size: 32px; }
+  .title p { font-size: 16px; }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid .card1:nth-child(1),
+  .grid .card1:nth-child(2),
+  .grid .card1:nth-child(3),
+  .grid .card1:nth-child(4),
+  .grid .card1:nth-child(5) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 60px 6%;
+  }
+  .title { margin-top: 120px; }
+  .title h1 { font-size: 28px; }
+  .title p { font-size: 15px; }
+
+  /* Issues: 1 cột trên mobile */
+  .issuesGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 620px;
+    padding: 0 12px;
+  }
+  .issueCard { padding: 20px; }
+  .textContent h3 { font-size: 16px; }
+  .textContent p { font-size: 14px; }
+
+  .header h2 {
+    font-size: 26px;
+  }
+
+  .header h3 {
+    font-size: 22px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card1 {
+    padding-bottom: 20px;
+  }
+
+  .iconBox {
+    margin-left: 20px;
+  }
+
+  /* OMIBOT header: xếp dọc trên mobile */
+  .omibotHeader {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+  }
+  .omibotHeader p { text-align: center; }
+  .omibotGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .title { margin-top: 110px; }
+  .title h1 { font-size: 24px; }
+  .title p { font-size: 14px; }
+  .issueCard { padding: 16px; }
+  .textContent h3 { font-size: 15px; }
+  .textContent p { font-size: 13px; }
+}
+
+/* --- Large desktop (2K, 4K) --- */
+@media (min-width: 1440px) {
+  .issuesGrid { max-width: 1200px; gap: 36px 48px; }
+  .omibotSection { max-width: 1200px; }
+}
+
+@media (min-width: 1920px) {
+  .title { margin-top: 180px; }
+  .title h1 { font-size: 42px; }
+  .title p { font-size: 18px; }
+  .issuesGrid { max-width: 1400px; gap: 40px 56px; }
+  .omibotSection { max-width: 1400px; }
+}
+
+@media (min-width: 2560px) {
+  .title { margin-top: 220px; }
+  .title h1 { font-size: 48px; }
+  .issuesGrid { max-width: 1600px; gap: 44px 60px; }
+  .omibotSection { max-width: 1600px; }
+}
+
+
+
+.wrapper2 {
+  text-align: center;
+  padding: 80px 0;
+  background: #fff;
+}
+
+
+.header2 {
+  text-align: center; /* căn giữa nội dung */
+  width: 100%;
+  margin: 40px 0;
+}
+
+.header2 h2 {
+  font-size: 32px;
+  font-weight: 600;
+  color:  #0d2d62;
+  line-height: 1.5;
+}
+
+/* --- Lưới card --- */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 28px 32px;
+  width: min(92%, 1600px); /* auto fit mọi độ phân giải */
+  margin-inline: auto; /* căn giữa ngang */
+  box-sizing: border-box;
+}
+
+
+/* Khi có hơn 3 phần tử, hàng tiếp theo tự xuống hàng */
+.card2 {
+  border: 1.5px solid #dce2ec;
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: left;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  min-height: 210px;
+}
+
+/* Hàng đầu: 3 card to, mỗi card chiếm 4 phần */
+.card2:nth-child(1),
+.card2:nth-child(2),
+.card2:nth-child(3) {
+  grid-column: span 4;
+}
+
+/* Hàng thứ 2: 4 card nhỏ hơn, mỗi card chiếm 3 phần */
+.card2:nth-child(n+4) {
+  grid-column: span 3;
+}
+/* Màu nền mềm cho thẻ */
+.card2[style*="EAF3FF"],
+.card2[style*="E6F8EE"],
+.card2[style*="FFEFE3"],
+.card2[style*="FFE9ED"],
+.card2[style*="E8F8F8"],
+.card2[style*="F3E9FF"] {
+  border: 1.5px solid rgba(13, 45, 98, 0.08);
+}
+
+.card2:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.card2 h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0d2d62;
+  margin-bottom: 10px;
+}
+
+.card2 p {
+  font-size: 15px;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .grid2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+  .card2 {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+}
+
+.contact{
+  background: linear-gradient(180deg, #002b80 0%, #0134a0 100%);
+  color: white;
+  text-align: center;
+  padding: 60px 10%;
+  font-family: "Inter", sans-serif;
+}
+.contactSection p{
+  font-size: 16px;
+  color: #dbeafe;
+  max-width: 700px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
+}
+

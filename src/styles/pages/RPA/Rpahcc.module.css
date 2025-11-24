@@ -1,0 +1,118 @@
+/* General Layout */
+.title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-top: 100px;
+}
+
+.title h5 {
+  font-size: 1.5rem;
+  color: #555;
+}
+
+.imageContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.imagecrm {
+  max-width: 100%;
+  height: auto;
+}
+
+.featuresSection {
+  padding: 0 16px;
+  margin-bottom: 40px;
+}
+
+.featuresSection .mainTitle {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Feature Card Layout */
+.featureCard {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.featureCard img {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+.featureCard .title {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+
+.featureCard .text {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.featureCard .MuiButton-root {
+  margin-top: 15px;
+}
+
+/* FAQ Section */
+.faqSection {
+  padding: 0 16px;
+}
+
+.faqSection .faqList {
+  margin-top: 20px;
+}
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+  .title h1 {
+    font-size: 2rem;
+  }
+
+  .title h5 {
+    font-size: 1.2rem;
+  }
+
+  .featureCard {
+    padding: 15px;
+  }
+
+  .featureCard .title {
+    font-size: 1rem;
+  }
+
+  .featureCard .text {
+    font-size: 0.85rem;
+  }
+
+  .featuresSection .mainTitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .featureCard img {
+    width: 60px;
+  }
+
+  .featureCard .title {
+    font-size: 1rem;
+  }
+
+  .featureCard .text {
+    font-size: 0.8rem;
+  }
+}

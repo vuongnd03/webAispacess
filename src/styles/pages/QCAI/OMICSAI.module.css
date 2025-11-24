@@ -1,0 +1,526 @@
+
+.title h1{
+    margin-top: 180px;
+    text-align: center;
+    font-size: 42px;
+    color: rgb(53, 18, 211);
+}
+.title h2{
+    text-align: center;
+    font-size: 24px;
+    color: #333333;
+}
+.title p{
+    text-align: center;
+    font-size: 16px;
+    color: #555555;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 40px 0;
+  padding: 10px;
+  margin-bottom: 90px;
+}
+
+.backgroundVideo {
+  position: relative;
+  border-radius: 20px;
+  width: 50%;
+  max-width: 800px;
+  height: 500px;
+  object-fit: cover; /* cắt viền đen, video phủ đầy khung */
+  object-position: center; /* canh giữa video */
+  z-index: 1;
+  display: block;
+}
+
+.title {
+  position: relative;
+  text-align: center;
+  color: white;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Container grid */
+/* Container grid 2 cột */
+
+/* Container grid 2 cột */
+.containergrid {
+  display: grid;
+  grid-template-columns: repeat(2, auto); /* 2 cột vừa khung */
+  gap: 50px; /* không còn khoảng cách */
+  justify-content: center; /* căn giữa toàn bộ grid */
+  align-items: center;
+  margin-top: -2.5rem;
+
+}
+
+/* Khung vuông cho từng thẻ h2 */
+.titlegrid1 {
+  width: 180px;
+  height: 110px;
+  background-color: #f5eef1;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin: 0; /* loại bỏ margin để sát nhau */
+  margin-bottom: 1.5rem;
+}
+
+/* Thẻ h2 trong khung */
+.titlegrid1 h2 {
+  font-size: 1.5rem;
+  color: #40d11b;
+  text-align: center;
+  animation: float 2s ease-in-out infinite;
+   margin-bottom: 1.5rem;
+}
+
+/* Keyframes hiệu ứng nhảy nhẹ */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.title2{
+    font-size: 1.7rem;
+    margin-top: 0px;
+    margin-bottom: 90px;
+    text-align: center;
+    font-weight: 600;
+    color: #13153a;
+}
+.issuesGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 cột ảo để chia tỉ lệ */
+  gap: 30px 40px;
+  justify-content: center;
+  align-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Hàng 1: 2 card chiếm 3 cột mỗi card → tổng = 6 cột */
+.issuesGrid > :nth-child(1),
+.issuesGrid > :nth-child(2) {
+  grid-column: span 3;
+}
+
+/* Hàng 2: 3 card chiếm 2 cột mỗi card → tổng = 6 cột */
+.issuesGrid > :nth-child(3),
+.issuesGrid > :nth-child(4),
+.issuesGrid > :nth-child(5) {
+  grid-column: span 2;
+}
+
+.issueCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #f9fbff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  justify-self: center; /* card nằm giữa ô grid */
+}
+
+.issueCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.iconWrapper {
+  background: #eaf1ff;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  color: #e33b3b;
+  width: 28px;
+  height: 28px;
+}
+
+.textContent h3 {
+  margin: 0;
+  color: #111;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.textContent p {
+  margin-top: 6px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+  /* Video: lớn hơn một chút ở tablet */
+  .backgroundVideo {
+    width: 70%;
+    height: 420px;
+  }
+
+  /* Issues: chuyển 2 cột trên tablet để dễ đọc */
+  .issuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Tiêu đề đầu trang */
+  .title h1 { font-size: 32px; margin-top: 100px; }
+  .title h2 { font-size: 20px; }
+  .title p  { font-size: 14px; }
+
+  /* Video: full-width giữ tỉ lệ 16:9 */
+  .container { min-height: 0; margin: 24px 0 64px; padding: 0 12px; }
+  .backgroundVideo {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+
+  /* 2 ô tiêu đề grid phía trên video */
+  .containergrid { gap: 16px; margin-top: -1rem; }
+  .titlegrid1 { width: 160px; height: 96px; }
+  .titlegrid1 h2 { font-size: 1.2rem; margin-bottom: 0; }
+
+  /* Issues: 1 cột, thẻ gọn lại, chữ dễ đọc */
+  .issuesGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 650px;
+    padding: 0 12px;
+  }
+  .issueCard { padding: 18px; }
+  .icon { width: 24px; height: 24px; }
+  .textContent h3 { font-size: 16px; }
+  .textContent p  { font-size: 14px; line-height: 1.6; }
+
+  .title2 { font-size: 1.4rem; margin-top: -40px; margin-bottom: 40px; }
+}
+
+@media (max-width: 480px) {
+  /* Tiêu đề đầu trang nhỏ gọn hơn */
+  .title h1 { font-size: 28px; margin-top: 180px; }
+  .title h2 { font-size: 18px; }
+  .title p  { font-size: 13px; }
+
+  /* Video full width, bo góc nhỏ hơn */
+  .container { margin: 16px 0 48px; padding: 0 10px; }
+  .backgroundVideo { border-radius: 12px; aspect-ratio: 16 / 9; }
+
+  /* Issues tối ưu đọc trên mobile */
+  .issuesGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 520px;
+  }
+  .issueCard { padding: 16px; }
+  .textContent h3 { font-size: 15px; }
+  .textContent p  { font-size: 13px; line-height: 1.6; }
+}
+/* --- CSS CHO PHẦN LỜI GIẢI TOÀN DIỆN --- */
+
+
+/* Vùng chứa chính của cả khu vực */
+.featuresSection {
+  padding: 60px 0;
+  width: 100%;
+}
+
+/* Lưới hiển thị các card tính năng */
+.featuresGrid {
+  display: grid;
+  /* Tạo ra một lưới gồm 3 cột bằng nhau */
+  grid-template-columns: repeat(3, 1fr);
+  /* Tạo 2 hàng tự động theo nội dung */
+  grid-auto-rows: minmax(240px, auto); /* Đặt chiều cao tối thiểu cho hàng */
+  gap: 24px; /* Khoảng cách giữa các card */
+  margin-top: 32px;
+}
+
+/* Style cho mỗi card tính năng (giữ nguyên) */
+.featureCard {
+  background-color: #e6e1e1d5;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 30, 80, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 30, 80, 0.12);
+}
+
+/* --- PHẦN QUAN TRỌNG NHẤT --- */
+/* Chọn card ĐẦU TIÊN và cho nó chiếm 2 hàng */
+.featureCard:first-child {
+  grid-row: span 2; /* Hoặc có thể viết: grid-row: 1 / 3; */
+  justify-content: center; /* Căn giữa nội dung trong card cao này */
+}
+
+/* Style cho hình ảnh bên trong card (giữ nguyên) */
+.featureImage {
+  height: 120px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+/* Style cho tiêu đề của card (giữ nguyên) */
+.featureTitle {
+  font-size: 17px;
+  font-weight: 600;
+  color: #0d2352;
+  line-height: 1.5;
+  margin: 0;
+  flex-grow: 1; 
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive cho màn hình nhỏ hơn */
+@media (max-width: 992px) {
+  .featuresGrid {
+    /* Chuyển thành lưới 2 cột */
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Trên màn hình tablet, cho card đầu tiên chỉ chiếm 1 cột */
+  .featureCard:first-child {
+    grid-row: auto; /* Reset lại */
+    grid-column: span 2; /* Cho nó chiếm hết chiều rộng 2 cột */
+  }
+}
+
+@media (max-width: 600px) {
+  .featuresGrid {
+    /* Chuyển thành lưới 1 cột */
+    grid-template-columns: 1fr;
+  }
+  .featureCard:first-child {
+    grid-column: auto; /* Reset lại */
+  }
+}
+
+/* Container chính */
+.solutionsContainer {
+  width: 100%;
+  padding: 60px 20px;
+  background-color: #f8f9fa; /* Màu nền xám nhạt */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Tiêu đề chính */
+.mainTitle {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #0d2352;
+  margin-bottom: 48px;
+  line-height: 1.4;
+}
+
+/* Lưới chứa các card */
+.solutionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Mặc định 3 cột */
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Kiểu dáng cho mỗi card */
+.solutionCard {
+  background-color: #ffffff;
+  border-radius: 16px;
+  /* Viền sẽ lấy màu từ biến --card-accent-color được truyền từ JSX */
+  border: 2px solid var(--card-accent-color);
+  overflow: hidden; /* Rất quan trọng: để bo góc hoạt động đúng */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solutionCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 30, 80, 0.1);
+}
+
+/* Phần tag ngành nghề (phần có màu) */
+.industryTag {
+  /* Nền cũng sẽ lấy màu từ biến */
+  background-color: var(--card-accent-color);
+  padding: 12px 20px;
+}
+
+.industryTag h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Phần nội dung mô tả bên dưới */
+.cardContent {
+  padding: 20px;
+  flex-grow: 1; /* Giúp các card có chiều cao bằng nhau */
+}
+
+.cardContent p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #495057;
+}
+
+/* CSS Responsive */
+@media (max-width: 992px) {
+  .solutionsGrid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cột trên tablet */
+  }
+}
+
+@media (max-width: 600px) {
+  .mainTitle {
+    font-size: 28px;
+  }
+  .solutionsGrid {
+    grid-template-columns: 1fr; /* 1 cột trên mobile */
+  }
+}
+
+/* ================= DESKTOP LARGE BREAKPOINTS ================ */
+@media (min-width: 1200px) {
+  /* Title lớn hơn vừa phải và đẩy xuống hợp lý khi có navbar fixed */
+  .title h1 { font-size: 48px; margin-top: 160px; }
+  .title h2 { font-size: 26px; }
+  .title p  { font-size: 16px; }
+
+  /* Video cân đối trên màn lớn */
+  .container { min-height: 560px; }
+  .backgroundVideo {
+    width: 45%;
+    max-width: 960px;
+    height: 560px;
+    border-radius: 18px;
+  }
+
+  /* 2 khối tiêu đề nhỏ phía trên: tăng khoảng cách nhẹ */
+  .containergrid { gap: 40px; }
+
+  /* Issues vùng rộng hơn một chút, thoáng hơn */
+  .issuesGrid {
+    max-width: 1200px;
+    gap: 36px 48px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .title h1 { font-size: 56px; margin-top: 180px; }
+  .title h2 { font-size: 28px; }
+
+  .container { min-height: 640px; }
+  .backgroundVideo {
+    width: 40%;
+    max-width: 1100px;
+    height: 640px;
+    border-radius: 20px;
+  }
+
+  .issuesGrid {
+    max-width: 1400px;
+    gap: 40px 56px;
+  }
+}
+
+/* ================= 2K (WQHD/1440p & 1080p wide) ================ */
+@media (min-width: 1920px) {
+  .title h1 { font-size: 64px; margin-top: 200px; }
+  .title h2 { font-size: 30px; }
+  .title p  { font-size: 18px; }
+
+  .container { min-height: 760px; }
+  .backgroundVideo {
+    width: 38%;
+    max-width: 1400px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 22px;
+  }
+
+  .containergrid { gap: 48px; }
+
+  .issuesGrid { max-width: 1600px; gap: 44px 60px; }
+  .solutionsGrid { max-width: 1600px; }
+}
+
+/* ================= 4K (UHD 3840px) ================ */
+@media (min-width: 2560px) {
+  .title h1 { font-size: 72px; margin-top: 240px; }
+  .title h2 { font-size: 34px; }
+  .title p  { font-size: 20px; }
+
+  .container { min-height: 880px; }
+  .backgroundVideo {
+    width: 32%;
+    max-width: 1800px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+  }
+
+  .issuesGrid { max-width: 2000px; gap: 48px 72px; }
+  .solutionsGrid { max-width: 2000px; }
+}
+
+@media (min-width: 3840px) {
+  .title h1 { font-size: 84px; margin-top: 280px; }
+  .title h2 { font-size: 38px; }
+  .title p  { font-size: 22px; }
+
+  .container { min-height: 1040px; }
+  .backgroundVideo {
+    width: 28%;
+    max-width: 2200px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 26px;
+  }
+
+  .issuesGrid { max-width: 2400px; gap: 56px 84px; }
+  .solutionsGrid { max-width: 2400px; }
+}

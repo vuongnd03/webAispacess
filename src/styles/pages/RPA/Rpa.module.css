@@ -1,0 +1,473 @@
+/* General Layout */
+.title {
+  margin-top: 100px;
+  color: rgb(59, 59, 128);
+  text-align: center;
+}
+
+.title h1 {
+  font-size: 35px;
+  margin-bottom: 0;
+}
+
+.title h2 {
+  margin-top: 5px;
+}
+
+.khainiem p {
+  font-size: 18px;
+  line-height: 1.4;
+  color: #333;
+  margin-top: 20px;
+  text-align: center;
+  margin-left: 80px;
+  margin-right: 80px;
+  text-align: justify;
+  text-indent: 30px;
+}
+
+/* Container chia 2 cột: trái là text, phải là ảnh */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 40px;
+  background: #f8faff;
+}
+
+/* Text bên trái */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-left: 90px;
+  
+}
+
+/* Ảnh bên phải */
+.imageRPA {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.imageRPA img {
+  max-width: 90%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Icon */
+.icon {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: #2a9d8f;
+  font-size: 2.8rem;
+  margin-right: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Tiêu đề */
+.content h2 {
+  font-size: 20px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  animation: slideUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+/* Tạo hiệu ứng chạy từ mục đầu tới mục cuối */
+.content h2:nth-child(1) { animation-delay: 0s; }
+.content h2:nth-child(2) { animation-delay: 0.3s; }
+.content h2:nth-child(3) { animation-delay: 0.6s; }
+.content h2:nth-child(4) { animation-delay: 0.9s; }
+.content h2:nth-child(5) { animation-delay: 1.2s; }
+.content h2:nth-child(6) { animation-delay: 1.5s; }
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+/* Solutions Cards */
+/* Solutions Cards */
+.solutionsContainer {
+  width: 100%;
+  padding: 60px 20px;
+  background-color: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Tiêu đề chính */
+.mainTitle {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #0d2352;
+  margin-bottom: 48px;
+  line-height: 1.4;
+}
+
+/* Lưới chứa các card */
+.solutionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Mặc định hiển thị một hàng */
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  justify-items: center; /* Đảm bảo căn giữa các phần tử */
+}
+
+/* Kiểu dáng cho mỗi card */
+.solutionCard {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 2px solid var(--card-accent-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solutionCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 30, 80, 0.1);
+}
+
+/* Phần tag ngành nghề */
+.industryTag {
+  background-color: var(--card-accent-color);
+  padding: 12px 20px;
+}
+
+.industryTag h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Phần nội dung mô tả bên dưới */
+.cardContent {
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.cardContent p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #495057;
+  word-wrap: break-word; /* Giúp text xuống dòng khi cần */
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .title h1 { font-size: 32px; }
+  .khainiem p { margin-left: 40px; margin-right: 40px; font-size: 17px; }
+  .container { gap: 28px; padding: 28px; }
+  .solutionsGrid {
+    grid-template-columns: repeat(2, 1fr); /* Hiển thị 2 cột trên tablet */
+    justify-items: center;
+  }
+
+  .cardContent p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Khi màn hình nhỏ hơn 600px, chia thành 1 cột cho mỗi hàng */
+  .solutionsGrid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .cardContent p {
+    font-size: 13px;
+  }
+
+  .mainTitle {
+    font-size: 28px;
+  }
+}
+
+/* Mobile & Tablet layout for hero and content */
+@media (max-width: 900px) {
+  .container { flex-direction: column; text-align: center; padding: 24px; gap: 20px; }
+  .content { margin-left: 0; align-items: center; }
+  .content h2 { font-size: 18px; }
+  .imageRPA img { max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .title { margin-top: 80px; }
+  .title h1 { font-size: 28px; }
+  .khainiem p { margin-left: 16px; margin-right: 16px; font-size: 15px; text-indent: 20px; }
+}
+
+@media (max-width: 480px) {
+  .title h1 { font-size: 24px; }
+}
+
+/* Large desktop scaling (2K/4K) */
+@media (min-width: 1440px) {
+  .solutionsGrid { max-width: 1400px; gap: 32px; }
+}
+
+@media (min-width: 1920px) {
+  .title { margin-top: 120px; }
+  .title h1 { font-size: 40px; }
+  .khainiem p { margin-left: 120px; margin-right: 120px; font-size: 19px; }
+  .solutionsGrid { max-width: 1600px; gap: 36px; }
+  .container2, .container3 { max-width: 1800px; }
+}
+
+@media (min-width: 2560px) {
+  .title { margin-top: 160px; }
+  .title h1 { font-size: 46px; }
+  .khainiem p { margin-left: 180px; margin-right: 180px; font-size: 20px; }
+  .solutionsGrid { max-width: 2000px; gap: 40px; }
+  .container2, .container3 { max-width: 2000px; }
+}
+
+/* Container chính */
+/*Logistic*/
+/* -------------------- LOGISTIC SECTION -------------------- */
+.container2 {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 60px 8%;
+  background-color: #f9fbfd;
+}
+
+.titleLogistic {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Video bên trái */
+.videoRPA1 {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: block;
+  margin: 0 auto;
+}
+
+/* Text bên phải */
+.textContainer1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 40px;
+}
+
+.textContainer1 h6 {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+/* Icon */
+.icon {
+  color: #0284c7;
+  font-size: 22px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container2 {
+    padding: 40px 5%;
+  }
+
+  .textContainer1 {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container2 .MuiGrid-container {
+    flex-direction: column-reverse !important;
+  }
+
+  .videoRPA1 {
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .textContainer1 {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/*Finance*/
+.container3 {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 50px 30px;
+  background-color: #f9fbfd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  overflow-x: hidden;
+}
+
+/* Tiêu đề chính */
+.titleLogistic {
+  text-align: center;
+}
+
+.titleLogistic h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1d3557;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+/* Bố cục 2 cột chính */
+.contentWrapper {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  width: 100%;
+  align-items: start;
+}
+
+/* Video bên trái */
+.videoContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.videoRPA {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease;
+}
+
+.videoRPA:hover {
+  transform: scale(1.02);
+}
+
+/* Text bên phải */
+.textContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+.textContainer h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.4;
+  color: #2b2d42;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.textContainer h3:hover {
+  color: #1d3557;
+}
+
+/* Icon nguyên bản */
+.icon {
+  flex-shrink: 0;
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #2a9d8f;
+  font-size: 2.8rem;
+  margin-right: 14px;
+  margin-top: 2px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.textContainer h3:hover .icon {
+  color: #e63946;
+  transform: scale(1.15);
+}
+
+/* Video bên phải */
+.videoContainer2 {
+  width: 100%;
+  height: 100%;
+}
+
+.videoRPA2 {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .contentWrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .textContainer h3 {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .icon {
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .titleLogistic h2 {
+    font-size: 1.8rem;
+  }
+
+  .textContainer h3 {
+    font-size: 1.1rem;
+  }
+
+  .icon {
+    font-size: 1.3rem;
+  }
+}

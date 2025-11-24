@@ -1,0 +1,261 @@
+/* ======================== */
+/* 🔷 NAVBAR CHÍNH - React-Bootstrap */
+/* ======================== */
+.navbar {
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0;
+    display: flex;
+  justify-content: center; /* 🟢 căn giữa toàn bộ */
+}
+/* Căn giữa toàn bộ các mục menu */
+/* Căn giữa toàn bộ các mục menu */
+.centerNav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1; /* giúp chiếm đều không gian giữa logo và cạnh phải */
+  gap: 20px; /* khoảng cách giữa các mục */
+}
+
+/* Logo */
+.navbarBrand img {
+  height: 60px;
+  width: 120px;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.navbarBrand img:hover {
+  transform: scale(1.05);
+}
+
+/* Nav links */
+.navLink {
+  color: black !important;
+  font-size: 19px;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Đảm bảo tất cả nav link đều đen */
+.navLink:not(:hover) {
+  color: black !important;
+}
+
+.navLink:hover {
+  color: #007bff !important;
+}
+
+/* Override Bootstrap default styles */
+.navbar :global(.nav-link) {
+  color: black !important;
+  font-weight: 600 !important;
+  font-size: 19px !important;
+}
+
+.navbar :global(.nav-link:hover) {
+  color: #007bff !important;
+  font-weight: 600 !important;
+}
+
+/* Gạch dưới khi hover */
+.navLink::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #007bff;
+  transition: width 0.3s ease;
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+/* Dropdown bao ngoài */
+.customDropdown {
+  position: relative;
+}
+
+/* Dropdown toggle - style giống navLink */
+.customDropdown :global(.dropdown-toggle) {
+  color: black !important;
+  font-size: 19px;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease;
+  border: none !important;
+  background: none !important;
+  padding: 0;
+}
+
+/* Hiển thị mũi tên bên cạnh chữ "SẢN PHẨM" */
+.customDropdown :global(.dropdown-toggle::after) {
+  display: inline-block !important;
+  content: '';
+  margin-left: 6px;
+  vertical-align: middle;
+  border-top: 5px solid currentColor; /* tạo caret xuống */
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.customDropdown :global(.dropdown-toggle[aria-expanded="true"])::after {
+  transform: rotate(180deg); /* quay mũi tên khi mở */
+}
+
+.customDropdown :global(.dropdown-toggle:hover) {
+  color: #007bff !important;
+}
+
+/* Line effect dưới chân chữ "SẢN PHẨM" giống navLink */
+.customDropdown :global(.dropdown-toggle)::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #007bff;
+  transition: width 0.3s ease;
+  z-index: 1;
+}
+
+.customDropdown:hover :global(.dropdown-toggle::before),
+.customDropdown :global(.dropdown-toggle.show::before) {
+  width: 100%;
+}
+
+/* Dropdown nội dung */
+.dropdownMenu {
+  position: absolute;
+  top: 100%; /* Hiển thị sát dưới chân chữ "SẢN PHẨM" */
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0 !important;
+  border-top: none !important;
+  background-color: #fff;
+  display: flex;
+  flex-direction: row;
+  padding: 10px 30px 20px 30px; /* Giảm padding-top để sát chân chữ */
+  border-radius: 0 0 12px 12px;
+  min-width: 520px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: auto;
+  z-index: 2000;
+}
+
+/* Cột trái - platform */
+.platformList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 42%;
+  border-right: 1px solid #e0e0e0;
+  padding-right: 25px;
+}
+
+.platformButton {
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 17px;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 0;
+  width: 100%;
+  transition: all 0.25s ease;
+}
+
+.platformButton:hover {
+  color: #007bff;
+  transform: translateX(5px);
+}
+
+.activePlatform {
+  color: #007bff;
+  font-weight: 600;
+  border-left: 3px solid #007bff;
+  padding-left: 10px;
+}
+
+/* Cột phải - product */
+.productList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 55%;
+  padding-left: 25px;
+  min-height: 160px;
+}
+
+.productList a {
+  color: #333;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: all 0.25s ease;
+}
+
+.productList a:hover {
+  color: #007bff;
+  transform: translateX(5px);
+}
+
+/* ======================== */
+/* 🔶 RESPONSIVE */
+/* ======================== */
+
+@media (max-width: 1024px) {
+  .navLink {
+    font-size: 17px;
+  }
+
+  .dropdownMenu {
+    min-width: 420px;
+    padding: 10px 20px 15px 20px; /* Giảm padding-top để sát chân chữ */
+  }
+
+  .platformList {
+    width: 40%;
+    padding-right: 15px;
+  }
+
+  .productList {
+    width: 55%;
+    padding-left: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navLink {
+    font-size: 1.3rem;
+  }
+
+  .dropdownMenu {
+    flex-direction: column;
+    min-width: 100%;
+    padding: 10px 20px 20px 20px; /* Giảm padding-top để sát chân chữ */
+  }
+
+  .platformList,
+  .productList {
+    width: 100%;
+    padding: 0;
+    border: none;
+  }
+}

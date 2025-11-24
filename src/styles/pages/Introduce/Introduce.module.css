@@ -1,0 +1,416 @@
+/* --- Phần Chủ tịch --- */
+.container {
+    background-color: #d1e2f3; /* xanh dương nhẹ */
+    padding: 90px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Ảnh hình tròn */
+.image img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+/* Title */
+.title h1{
+    font-size: 30px;
+}
+.title h2 {
+    margin: 5px 0;
+    font-weight: 600;
+    color: #003366;
+}
+
+/* Nội dung */
+.content h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #004080;
+}
+
+.content p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 800px;
+    text-align: justify;
+    color: #1a1a1a;
+    margin-bottom: 0;
+}
+
+/* --- Phần Sứ mệnh --- */
+/* --- Phần Sứ mệnh (ĐÃ SỬA) --- */
+.container1 {
+    background-color: #ffffff; /* trắng tách biệt */
+    display: flex;
+    /* THAY ĐỔI 1: Đổi thành 'center' để nhóm 2 item lại giữa */
+    justify-content: center;
+    align-items: center;
+    /* THAY ĐỔI 2: Tăng lề 2 bên (padding) để "thụt vào sâu hơn" */
+    padding: 10px 120px; /* Lề 2 bên tăng từ 60px lên 120px */
+    /* THAY ĐỔI 3: Tăng gap để 2 item không dính vào nhau */
+    gap: 50px; /* Khoảng cách giữa text và ảnh là 50px */
+}
+
+/* Text bên trái (Giữ nguyên) */
+.text1 {
+    flex: 1;
+    color: #004080;
+    text-align: left;
+    padding-right: 0; /* bỏ khoảng cách thừa */
+}
+.text1 h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.text1 p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* Ảnh bên phải (Giữ nguyên) */
+.image2 {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    padding-left: 0; /* bỏ khoảng cách thừa */
+}
+
+.image2 img {
+    width: 100%;
+    max-width: 480px; /* giảm chút để vừa sát text */
+    height: auto;
+    border-radius: 15px;
+}
+
+/* Responsive: màn hình vừa (CẬP NHẬT) */
+@media (max-width: 1024px) {
+    .container1 {
+        /* Giảm padding lại cho màn hình vừa */
+        padding: 30px 40px; 
+        gap: 30px; /* Giảm gap cho màn hình vừa */
+    }
+}
+
+/* Responsive: màn hình nhỏ (Giữ nguyên) */
+@media (max-width: 768px) {
+    .container1 {
+        flex-direction: column; /* xếp dọc */
+        text-align: center;
+        padding: 20px 10px;
+    }
+
+    .text1, .image2 {
+        flex: none;
+        width: 100%;
+        padding: 0; /* loại bỏ padding để căn giữa */
+    }
+
+    .image2 {
+        justify-content: center;
+        margin-top: 20px;
+    }
+}
+/* --- (MỚI) Phần Giá trị Cốt lõi --- */
+.container2 {
+    display: flex;
+    padding: 80px 120px; /* Tăng padding để 2 lề thụt vào */
+    gap: 60px; /* Khoảng cách giữa 2 cột */
+    background-color: #ffffff;
+    align-items: flex-start; /* Căn lề trên cho 2 cột */
+}
+
+/* Cột trái: Tiêu đề */
+.coreValuesTitle {
+    flex: 1; /* Cột trái chiếm 1 phần */
+    min-width: 300px;
+}
+
+.coreValuesTitle h2 {
+    font-size: 36px;
+    color: #004080;
+    margin-bottom: 15px;
+    margin-top: 170px;
+}
+
+.coreValuesTitle p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Cột phải: Danh sách giá trị */
+.coreValuesList {
+    flex: 2; /* Cột phải chiếm 2 phần, rộng hơn */
+    display: flex;
+    flex-direction: column;
+}
+
+.valueItem {
+    display: flex;
+    align-items: center; /* Căn icon và text theo chiều dọc */
+    gap: 20px; /* Khoảng cách giữa icon và text */
+    padding-bottom: 20px; /* Khoảng cách cho đường gạch */
+    margin-bottom: 20px; /* Khoảng cách giữa các item */
+    border-bottom: 1px solid #e0e0e0; /* Đường gạch ngang */
+}
+
+.valueItem:last-child {
+    border-bottom: none; /* Bỏ đường gạch ở item cuối */
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Khối icon */
+.valueIcon {
+    background-color: #e6f0fa; /* Màu nền xanh nhạt */
+    border-radius: 10px; /* Bo góc */
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0056b3; /* Màu icon xanh đậm */
+    font-size: 24px; /* Kích thước icon */
+    flex-shrink: 0; /* Đảm bảo icon không bị co lại */
+}
+
+/* Khối text */
+.valueText h3 {
+    font-size: 25px;
+    color: #222; /* Đậm hơn mô tả */
+    margin-bottom: 0;
+    font-weight: 700;
+}
+
+.valueText p {
+    font-size: 16px;
+    color: #555; /* Màu mô tả */
+    line-height: 1.5;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+
+/* --- Responsive cho Phần Cốt lõi --- */
+
+/* Màn hình vừa */
+@media (max-width: 1024px) {
+    .container2 {
+        padding: 40px 40px; /* Giảm lề */
+        gap: 40px;
+    }
+}
+
+/* Màn hình nhỏ */
+@media (max-width: 768px) {
+    .container2 {
+        flex-direction: column; /* Xếp dọc */
+        padding: 30px 20px;
+    }
+
+    .coreValuesTitle {
+        text-align: center; /* Căn giữa tiêu đề */
+        min-width: unset;
+        width: 100%;
+    }
+}
+/* --- (MỚI) CSS Cho Phần Tầm Nhìn (Container 3) --- */
+
+/* Container 3 (Tầm nhìn)
+  Layout: Ảnh bên trái (image3), Chữ bên phải (text3)
+*/
+.container3 {
+  display: flex;
+  flex-direction: row; /* Ảnh bên trái, chữ bên phải */
+  align-items: center;
+  justify-content: center; /* Căn giữa nội dung */
+  max-width: 1200px; 
+  margin: 0px auto;
+  gap: 40px; /* Khoảng cách giữa ảnh và chữ */
+  
+  /* --- Style giống hệt trong hình ảnh --- */
+  /* Nền gradient nhạt từ trắng sang xanh */
+  background: linear-gradient(to right, #f8f2f2 50%, #f4f8ff 100%);
+  border-radius: 16px; /* Bo góc cong */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07); /* Đổ bóng mờ */
+  overflow: hidden; /* Đảm bảo bo góc hoạt động */
+  padding: 20px; /* Thêm padding chung */
+}
+
+/* Cột ảnh (Bên trái) */
+.image3 {
+  flex: 1; /* Chiếm 1 phần */
+  max-width: 50%;
+  padding-left: 20px; /* Đẩy ảnh vào một chút */
+}
+
+.image3 img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px; /* Bo góc cho chính cái ảnh */
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ cho ảnh */
+}
+
+/* Cột text (Bên phải) */
+.text3 {
+  flex: 1; /* Chiếm 1 phần */
+  max-width: 50%;
+  padding: 0 40px 0 20px; /* Đệm lót cho text, bên phải nhiều hơn */
+}
+
+.text3 h2 {
+  font-size: 2.8rem; 
+  font-weight: 700;
+  color: #0D2C54; /* Màu xanh Navy đậm */
+  margin-bottom: 20px;
+}
+
+.text3 p {
+  font-size: 1.1rem; 
+  color: #333; /* Màu chữ chính */
+  line-height: 1.6;
+}
+
+
+/* --- (MỚI) CSS Responsive cho Tầm Nhìn --- */
+/* Áp dụng cho màn hình nhỏ (ví dụ: điện thoại) */
+@media (max-width: 768px) {
+  .container3 {
+    flex-direction: column; /* Xếp chồng lên nhau */
+    background: #ffffff; /* Bỏ gradient trên di động */
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .image3,
+  .text3 {
+    max-width: 100%;
+    padding: 10px 0; /* Reset padding */
+  }
+
+  .text3 {
+     text-align: center; /* Căn giữa text trên di động */
+  }
+
+  .text3 h2 {
+    font-size: 2rem; /* Giảm cỡ chữ tiêu đề */
+  }
+}
+
+/* --- (MỚI) CSS Cho Phần Tiên Phong (Container 4) --- */
+.container4 {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 40px 20px;
+  text-align: center; /* Căn giữa toàn bộ nội dung */
+  background-color: #f9faff; /* Nền xanh rất nhạt (gần như trắng) */
+  border-radius: 16px;
+}
+
+/* Tiêu đề chính */
+.mainTitle h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0D2C54; /* Màu xanh Navy đậm */
+  margin: 0;
+  line-height: 1.2;
+}
+
+.mainTitle h3 {
+  font-size: 2.5rem; /* Giữ cùng cỡ chữ với dòng trên */
+  font-weight: 700;
+  color: #0D2C54;
+  margin: 5px 0 20px 0;
+  line-height: 1.2;
+}
+
+/* Mô tả phụ */
+.subDescription {
+  font-size: 1.1rem;
+  color: #555;
+  max-width: 800px;
+  margin: 0 auto 40px auto; /* Căn giữa và tạo khoảng cách */
+  line-height: 1.7;
+}
+
+/* Lưới 3 card */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cột bằng nhau */
+  gap: 30px; /* Khoảng cách giữa các card */
+  margin-top: 30px;
+}
+
+/* Từng card */
+.featureCard {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e0e8ff; /* Viền xanh nhạt */
+  padding: 10px 25px;
+  text-align: left; /* Căn trái nội dung trong card */
+  box-shadow: 0 8px 25px rgba(13, 44, 84, 0.05); /* Bóng mờ */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(13, 44, 84, 0.1);
+}
+
+/* Icon trong card */
+.featureIcon {
+  font-size: 3.3rem; /* Kích thước icon */
+  color: #0056d6; /* Màu xanh dương (giống trong hình) */
+  margin-bottom: 0px;
+  margin-top: 0px;
+  text-align: center;
+}
+
+/* Tiêu đề trong card */
+.featureTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0D2C54; /* Màu xanh đậm cho tiêu đề card */
+  margin-bottom: 0;
+}
+
+/* Mô tả trong card */
+.featureDescription {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+
+/* --- (MỚI) CSS Responsive cho Tiên Phong --- */
+@media (max-width: 992px) {
+  .featuresGrid {
+    grid-template-columns: 1fr; /* 1 cột trên tablet/mobile */
+    gap: 20px;
+    max-width: 500px; /* Giới hạn chiều rộng ở 1 cột */
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .container4 {
+    padding: 30px 15px;
+  }
+  .mainTitle h2,
+  .mainTitle h3 {
+    font-size: 2rem; /* Giảm cỡ chữ tiêu đề trên mobile */
+  }
+  .subDescription {
+    font-size: 1rem;
+  }
+}

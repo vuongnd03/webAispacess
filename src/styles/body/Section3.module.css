@@ -1,0 +1,125 @@
+.section3 {
+  width: 100%;
+  padding: 60px 20px;
+  background: #f9f9f9;
+  text-align: center;
+  box-sizing: border-box;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* --- Tiêu đề --- */
+.title h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: black;
+}
+
+.title h2 {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #555;
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --- Logo container --- */
+.logoContainer {
+  margin-top: 40px;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.logoTrack {
+  display: flex;
+  width: 200%; /* Gấp đôi để chạy liên tục */
+  animation: scroll 20s linear infinite;
+}
+
+.logo {
+  width: 180px;
+  height: auto;
+  margin: 0 40px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.duplicate {
+  display: inline-block;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+/* --- Hiệu ứng chạy ngang --- */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- Responsive --- */
+@media (max-width: 1200px) {
+  .title h1 {
+    font-size: 1.8rem;
+  }
+  .title h2 {
+    font-size: 1rem;
+    max-width: 700px;
+  }
+  .logo {
+    width: 150px;
+    margin: 0 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .title h1 {
+    font-size: 1.5rem;
+  }
+  .title h2 {
+    font-size: 0.95rem;
+    padding: 0 10px;
+  }
+  .logo {
+    width: 120px;
+    margin: 0 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section3 {
+    padding: 40px 10px;
+  }
+  .title h1 {
+    font-size: 1.3rem;
+  }
+  .title h2 {
+    font-size: 0.9rem;
+  }
+  /* Chuyển sang dạng cột/stack, tắt animation để không tràn ngang */
+  .logoContainer {
+    overflow: visible;
+  }
+  .logoTrack {
+    width: 100%;
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 16px;
+  }
+  .logo {
+    width: 90px;
+    margin: 0 15px;
+  }
+  .duplicate {
+    display: none;
+  }
+}

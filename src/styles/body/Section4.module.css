@@ -1,0 +1,141 @@
+.section {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  background: #f9fafc;
+  text-align: center;
+  box-sizing: border-box;
+  max-width: min(1400px, 100vw);
+  overflow-x: hidden;
+}
+
+/* Tiêu đề */
+.title {
+  font-size: 30px;
+  font-weight: 700;
+  color: black;
+  margin-bottom: 20px;
+}
+.title h1{
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+/* Slider */
+.slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Fix slick internal overflow to avoid horizontal scroll */
+.slider :global(.slick-list) {
+  overflow: hidden;
+}
+.slider :global(.slick-track) {
+  display: flex;
+}
+.slider :global(.slick-slide) {
+  outline: none;
+  display: flex !important;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+/* Card */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+  width: 100%;
+  max-width: 95%;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Image */
+.imageWrapper {
+  width: 100%;
+  height: clamp(140px, 18vw, 220px);
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .imageWrapper {
+  transform: scale(1.08);
+}
+
+/* Content */
+.content {
+  text-align: center;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+.content h3 {
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+  text-align: center;
+}
+
+.content p {
+  font-size: clamp(12px, 1.3vw, 13px);
+  color: #666;
+  line-height: 1.5;
+  height: auto; /* mobile không fix height */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.card:hover .content h3 {
+  color: #0b79d0;
+}
+
+/* Slick dots */
+.slick-dots li button:before {
+  color: #999;
+  font-size: 10px;
+}
+
+.slick-dots li.slick-active button:before {
+  color: #0b79d0;
+}
+
+/* RESPONSIVE chuẩn SEO + mobile thu nhỏ */
+@media (max-width: 1024px) {
+  .card { max-width: 92%; min-height: 340px; }
+  .imageWrapper { height: clamp(130px, 17vw, 200px); }
+}
+@media (max-width: 768px) {
+  .section { padding: 40px 10px; }
+  .card { max-width: 70%; margin: 0 auto; min-height: 320px; }
+  .imageWrapper { height: clamp(110px, 22vw, 170px); }
+  .content p { height: auto; }
+}
+@media (max-width: 480px) {
+  .title { font-size: 24px; }
+  .slider { width: 100%; }
+  .slider :global(.slick-slider),
+  .slider :global(.slick-list) { width: 100%; overflow: hidden; }
+  .slider :global(.slick-track) { display: flex; }
+  .slider :global(.slick-slide) { width: 100%; }
+  .card { max-width: 95%; margin: 0 auto; width: 95%; min-height: auto; }
+  .imageWrapper { height: clamp(100px, 30vw, 150px); }
+}

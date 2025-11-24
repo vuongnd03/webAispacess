@@ -1,0 +1,457 @@
+
+.title h1{
+    color: rgb(57, 16, 95);
+    margin-top: 110px;
+    justify-content: center; 
+    text-align: center;
+}
+.title p{
+    text-align: center;
+    font-size: 16px;
+    color: #555555;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.imgdash{
+    justify-content: center;
+    text-align: center;
+}
+.imgdash img{
+    width: min(60%, 1200px);
+    border-radius: 20px;
+    margin-top: 20px;
+    margin-bottom: 0px;
+}
+.title2 h1{
+    color: rgb(57, 16, 95);
+    margin-top: 80px;
+    justify-content: center; 
+    text-align: center;
+    font-weight: 800W;
+    font-size: 32px;
+}
+
+.issuesGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 cột ảo để chia tỉ lệ */
+  gap: 30px 40px;
+  justify-content: center;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Hàng 1: 2 card chiếm 3 cột mỗi card → tổng = 6 cột */
+.issuesGrid > :nth-child(1),
+.issuesGrid > :nth-child(2) {
+  grid-column: span 3;
+}
+
+/* Hàng 2: 3 card chiếm 2 cột mỗi card → tổng = 6 cột */
+.issuesGrid > :nth-child(3),
+.issuesGrid > :nth-child(4),
+.issuesGrid > :nth-child(5) {
+  grid-column: span 2;
+}
+
+.issueCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #f9fbff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  justify-self: center; /* card nằm giữa ô grid */
+  width: 100%;
+  max-width: 520px;
+}
+
+.issueCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.iconWrapper {
+  background: #eaf1ff;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  color: #e33b3b;
+  width: 28px;
+  height: 28px;
+}
+.textContent h3 {
+  margin: 0;
+  color: #111;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.textContent p {
+  text-align: justify;
+  margin-top: 6px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.title2 h2{
+    margin-top: 10px;
+    font-size: 32px;
+    font-weight: 800;
+    color:  rgb(57, 16, 95);
+    text-align: center;
+}
+
+.title3 h2{
+    text-align: center;
+    font-size: 32px;
+    color:  rgb(57, 16, 95);
+    font-weight: 800;
+    padding: 0 auto;
+}
+.title3 h3{
+    text-align: center;
+    color: black;
+    font-size: 20px;
+    font-weight: 400;
+    margin-top: 0px;
+    padding-bottom: 0px;
+}
+
+/* Phần nội dung tính năng và công nghệ Callbot QC */
+.featureSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 50px 80px;
+  background-color: #f9f9fb;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Bên trái */
+.imageWrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.featureImage {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 16/10;
+  border-radius: 16px;
+  object-fit: cover;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.featureImage:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Bên phải */
+.textWrapper {
+  flex: 1.2;
+  color: #333;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.audioIcon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.textWrapper h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+/* Danh sách */
+.textWrapper ul {
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+.textWrapper li {
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .featureSection {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+  }
+
+  .imageWrapper {
+    order: -1; /* Ảnh lên trên khi thu nhỏ */
+  }
+
+  .featureImage {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .titleRow {
+    justify-content: center;
+  }
+}
+.DashboardSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  padding: 60px 90px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* Bên trái (text) */
+.textWrapperp {
+  flex: 1.2;
+  color: #333;
+}
+
+.titleRoww {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.audioIcons {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.textWrapperp h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+/* Danh sách */
+.textWrapperp ul {
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+.textWrapperp li {
+  margin-bottom: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* Bên phải (ảnh) */
+.imagedash {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dashImage {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 20px;
+  object-fit: cover;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.dashImage:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive cho tablet & mobile */
+@media (max-width: 900px) {
+  .DashboardSection {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding: 40px;
+  }
+
+  .textWrapperp {
+    order: 2;
+  }
+
+  .imagedash {
+    order: 1;
+  }
+
+  .dashImage {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .titleRoww {
+    justify-content: center;
+  }
+}
+
+.title4 {
+  text-align: left;
+  padding: 60px 80px;
+  background: #ffffff;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  color: #222;
+}
+
+/* Hàng icon + h2 */
+.titleHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  text-align: center;
+  justify-content: center;
+}
+
+.audioIconss {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  text-align: center;
+}
+
+.title4 h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: #222;
+  text-align: center;
+}
+
+.title4 h3 {
+  font-size: 17px;
+  font-weight: 500;
+  color: #666;
+  margin-top: 10px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* Hai danh sách song song */
+.listRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 60px;
+}
+
+.listRow ul {
+  flex: 1;
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.listRow li {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 10px;
+  transition: color 0.2s ease;
+}
+
+.listRow li:hover {
+  color: #0078ff; /* Màu hover nhẹ sang xanh */
+}
+
+/* Responsive cho mobile/tablet */
+@media (max-width: 900px) {
+  .title4 {
+    text-align: center;
+    padding: 40px 30px;
+  }
+
+  .titleHeader {
+    justify-content: center;
+  }
+
+  .listRow {
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+  }
+
+  .listRow ul {
+    padding-left: 0;
+    list-style-position: inside;
+  }
+}
+
+/* ====== MOBILE & TABLET GLOBAL TWEAKS ====== */
+@media (max-width: 1024px) {
+  .title h1 { font-size: 28px; margin-top: 100px; }
+  .title p { font-size: 15px; }
+  .title2 h1 { font-size: 28px; margin-top: 60px; }
+}
+
+@media (max-width: 768px) {
+  .imgdash img { width: min(88%, 680px); }
+  .issuesGrid { grid-template-columns: 1fr; gap: 20px; max-width: 620px; padding: 0 12px; }
+  .issueCard { padding: 20px; }
+  .textContent h3 { font-size: 16px; }
+  .textContent p { font-size: 14px; line-height: 1.6; }
+  .title3 h2 { font-size: 26px; }
+  .title3 h3 { font-size: 18px; }
+}
+
+@media (max-width: 480px) {
+  .title h1 { font-size: 24px; margin-top: 90px; }
+  .title p { font-size: 14px; }
+  .title2 h1 { font-size: 24px; }
+  .textWrapper h2, .textWrapperp h2 { font-size: 20px; }
+}
+
+/* ====== LARGE DESKTOP (2K/4K) ====== */
+@media (min-width: 1440px) {
+  .issuesGrid { max-width: 1200px; gap: 36px 48px; }
+}
+
+@media (min-width: 1920px) {
+  .title h1 { font-size: 36px; margin-top: 140px; }
+  .title2 h1 { font-size: 36px; }
+  .imgdash img { width: min(56%, 1400px); }
+  .issuesGrid { max-width: 1400px; gap: 40px 56px; }
+}
+
+@media (min-width: 2560px) {
+  .title h1 { font-size: 40px; margin-top: 180px; }
+  .title2 h1 { font-size: 40px; }
+  .imgdash img { width: min(50%, 1600px); }
+  .issuesGrid { max-width: 1600px; gap: 44px 60px; }
+}

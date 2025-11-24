@@ -1,0 +1,106 @@
+.card {
+  position: relative;
+  width: 340px;
+  background: linear-gradient(180deg, #f0f6ff, #ffffff);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 100, 255, 0.1);
+  text-align: center;
+  padding: 40px 20px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+/* Icon */
+.iconWrapper {
+  width: 80px;
+  height: 80px;
+  background: #e6f0ff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 16px;
+}
+
+.icon {
+  color: #007bff;
+}
+
+/* Title & Subtitle */
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statBox {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.statBox h4 {
+  color: #007bff;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.statBox p {
+  color: #555;
+  font-size: 13px;
+}
+
+/* Dots */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  background: #007bff;
+  border-radius: 50%;
+  display: inline-block;
+  opacity: 0.8;
+}
+
+/* Badges */
+.badge {
+  position: absolute;
+  font-size: 13px;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.trending {
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(90deg, #007bff, #00bfff);
+}
+
+.trusted {
+  bottom: 12px;
+  left: 12px;
+  background: linear-gradient(90deg, #00c853, #00e676);
+}

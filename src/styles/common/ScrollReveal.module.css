@@ -1,0 +1,181 @@
+/* ============================================
+   SCROLL REVEAL - HIỆU ỨNG CAO CẤP
+   ============================================ */
+
+.scrollReveal {
+  opacity: 0;
+  transition: opacity var(--reveal-duration, 1000ms) cubic-bezier(0.16, 1, 0.3, 1),
+              transform var(--reveal-duration, 1000ms) cubic-bezier(0.16, 1, 0.3, 1),
+              filter var(--reveal-duration, 1000ms) cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity, filter;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  perspective: 1000px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   FADE IN
+   ============================================ */
+.scrollReveal-fade {
+  opacity: 0;
+}
+
+.scrollReveal-fade.visible {
+  opacity: 1;
+}
+
+/* ============================================
+   SLIDE UP
+   ============================================ */
+.scrollReveal-slide-up {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance, 50px));
+}
+
+.scrollReveal-slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   BLUR → RÕ DẦN
+   ============================================ */
+.scrollReveal-blur {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(20px);
+}
+
+.scrollReveal-blur.visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* ============================================
+   ZOOM IN NHẸ
+   ============================================ */
+.scrollReveal-zoom {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.scrollReveal-zoom.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================================
+   COMBINED - TẤT CẢ HIỆU ỨNG
+   ============================================ */
+.scrollReveal-combined {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(var(--reveal-distance, 50px)) scale(0.96);
+}
+
+.scrollReveal-combined.visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+/* ============================================
+   PARALLAX EFFECT (khi di chuyển chuột)
+   ============================================ */
+.scrollReveal.parallax-active {
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Khi có parallax, cần merge với reveal transform */
+.scrollReveal-combined.parallax-active.visible {
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) scale(1) !important;
+}
+
+.scrollReveal-slide-up.parallax-active.visible {
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) !important;
+}
+
+/* ============================================
+   STAGGER DELAY - Delay từng phần tử con
+   ============================================ */
+.scrollReveal-stagger > *:nth-child(1) {
+  --reveal-delay: 0ms;
+}
+.scrollReveal-stagger > *:nth-child(2) {
+  --reveal-delay: 100ms;
+}
+.scrollReveal-stagger > *:nth-child(3) {
+  --reveal-delay: 200ms;
+}
+.scrollReveal-stagger > *:nth-child(4) {
+  --reveal-delay: 300ms;
+}
+.scrollReveal-stagger > *:nth-child(5) {
+  --reveal-delay: 400ms;
+}
+.scrollReveal-stagger > *:nth-child(6) {
+  --reveal-delay: 500ms;
+}
+.scrollReveal-stagger > *:nth-child(7) {
+  --reveal-delay: 600ms;
+}
+.scrollReveal-stagger > *:nth-child(8) {
+  --reveal-delay: 700ms;
+}
+
+/* ============================================
+   RESPONSIVE - Tắt hiệu ứng trên mobile nhỏ
+   ============================================ */
+@media (max-width: 768px) {
+  .scrollReveal {
+    transition-duration: 600ms;
+  }
+  
+  .scrollReveal-blur {
+    filter: blur(5px);
+  }
+  
+  .scrollReveal-combined {
+    filter: blur(4px);
+    transform: translateY(30px) scale(0.97);
+  }
+}
+
+@media (max-width: 480px) {
+  .scrollReveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  
+  .scrollReveal.visible {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* ============================================
+   SMOOTH SCROLLING SUPPORT
+   ============================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .scrollReveal {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Tắt hiệu ứng cho người dùng prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .scrollReveal {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
